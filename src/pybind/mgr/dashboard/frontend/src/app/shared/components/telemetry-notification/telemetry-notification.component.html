@@ -1,0 +1,9 @@
+<cd-alert-panel *ngIf="displayNotification"
+                class="no-margin-bottom"
+                [showTitle]="false"
+                size="slim"
+                [type]="notificationSeverity"
+                [dismissible]="notificationSeverity !== 'danger'"
+                (dismissed)="onDismissed()">
+  <div i18n>You can enable telemetry reporting from the telemetry settings page when needed.</div>
+</cd-alert-panel>

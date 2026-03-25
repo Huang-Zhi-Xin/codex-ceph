@@ -1,0 +1,75 @@
+@use './src/styles/vendor/variables' as vv;
+
+::ng-deep cd-login-layout .login {
+  background-color: vv.$secondary;
+  background-image:
+    radial-gradient(circle at 85% 25%, rgba(43, 123, 209, 0.22), rgba(43, 123, 209, 0) 36%),
+    radial-gradient(circle at 80% 80%, rgba(10, 182, 255, 0.1), rgba(10, 182, 255, 0) 40%),
+    linear-gradient(135deg, #2f3a44 0%, #364450 45%, #32424f 100%);
+  color: vv.$body-color-bright;
+
+  header {
+    position: absolute;
+    width: 100vw;
+
+    .navbar {
+      .dropdown-menu {
+        margin-top: 0.2rem;
+
+        li a {
+          &:hover {
+            background-color: vv.$primary;
+          }
+        }
+      }
+    }
+  }
+
+  section {
+    display: inline-flex;
+    min-height: 100vh;
+    width: 100vw;
+  }
+
+  a {
+    color: vv.$fg-color-over-dark-bg;
+
+    &:hover {
+      color: vv.$fg-hover-color-over-dark-bg;
+    }
+  }
+
+  .brand-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03rem;
+  }
+
+  .brand-subtitle {
+    font-size: 1.05rem;
+    opacity: 0.9;
+  }
+
+  .brand-logo {
+    max-width: 360px;
+    width: 70%;
+    min-width: 220px;
+    height: auto;
+  }
+
+  @media screen and (min-width: vv.$screen-sm-min) {
+    .login-form,
+    .branding-info {
+      padding-top: 30vh;
+    }
+  }
+  @media screen and (max-width: vv.$screen-sm-max) {
+    .login-form {
+      padding-top: 10vh;
+    }
+
+    .branding-info {
+      padding-top: 0;
+    }
+  }
+}
